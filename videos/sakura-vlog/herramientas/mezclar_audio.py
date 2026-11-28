@@ -34,7 +34,7 @@ etiquetas.append("[base]")
 idx = 1
 for i, (a, b) in enumerate(son.get("pitidos", [])):
     filtros.append(
-        f"sine=f=1000:r={SR}:d={b - a},volume=0.22,afade=t=in:d=0.01,afade=t=out:st={b - a - 0.01}:d=0.01,"
+        f"sine=f=1000:r={SR}:d={b - a},volume=1.5,afade=t=in:d=0.01,afade=t=out:st={b - a - 0.01}:d=0.01,"
         f"aformat=channel_layouts=stereo,adelay={int(a * 1000)}|{int(a * 1000)}[p{i}]"
     )
     etiquetas.append(f"[p{i}]")
