@@ -1,0 +1,9 @@
+# Medios pesados: se regeneran desde el video original
+*.mp4
+*.mov
+*.wav
+**/assets/fonts/noto-color-emoji.ttf
+# Artefactos de HyperFrames
+.hyperframes/
+renders/
+node_modules/
