@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Lilita One";
+        src: url("assets/fonts/lilita-one.woff2") format("woff2");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "Noto Color Emoji";
+        src: url("assets/fonts/noto-color-emoji.ttf") format("truetype");
+      }
+      /* Marca Close System: monocromo (negro, blanco, plata), como el logo. */
+      :root {
+        --cs-negro: #0b0b0b;
+        --cs-blanco: #ffffff;
+        --cs-plata: #c9c9c9;
+        --cs-gris: #3a3a3a;
+        --font-display: "Lilita One", "Noto Color Emoji", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cs-negro); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-display); }
+
+      .banda { position: absolute; left: 0; width: 1080px; overflow: hidden; background: var(--cs-negro); }
+      #arriba { top: 0; height: 700px; }
+      #abajo { top: 1308px; height: 612px; }
+      .fondo { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; opacity: 0; }
+      .velo { position: absolute; inset: 0; }
+      #arriba .velo { background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 55%, rgba(0,0,0,.7) 100%); }
+      #abajo .velo { background: linear-gradient(0deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.2) 50%, rgba(0,0,0,.7) 100%); }
+
+      #marco { position: absolute; left: 0; top: 700px; width: 1080px; height: 608px; overflow: hidden; background: #000; }
+      #zoom { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      #v { position: absolute; left: 0; top: 0; width: 1080px; height: 608px; object-fit: cover; }
+      .filo { position: absolute; left: 0; width: 1080px; height: 6px; background: var(--cs-blanco); box-shadow: 0 0 0 3px var(--cs-negro); }
+      #filo-a { top: 697px; }
+      #filo-b { top: 1305px; }
+      #progreso { position: absolute; left: 0; top: 1305px; height: 6px; width: 1080px; background: var(--cs-plata); transform-origin: 0 50%; transform: scaleX(0); }
+      #oscuro { position: absolute; inset: 0; background: #000; opacity: 0; }
+
+      #parte { position: absolute; left: 0; top: 300px; width: 1080px; text-align: center; }
+      #parte span { display: inline-block; padding: 10px 30px 6px; background: var(--cs-negro); color: var(--cs-blanco);
+        border: 5px solid var(--cs-blanco); border-radius: 999px; font-size: 46px; letter-spacing: .04em;
+        box-shadow: 0 8px 0 var(--cs-negro); }
+      .titulo { position: absolute; left: 125px; width: 755px; top: 400px; height: 270px; display: flex; flex-wrap: wrap;
+        align-content: center; justify-content: center; text-align: center; color: var(--cs-blanco); font-size: 78px; line-height: 1.06;
+        -webkit-text-stroke: 12px var(--cs-negro); paint-order: stroke fill; text-shadow: 0 8px 0 var(--cs-negro); }
+      .tw { display: inline-block; opacity: 0; margin: 0 .14em; }
+
+      .sub { position: absolute; left: 120px; width: 655px; top: 1060px; height: 180px; display: flex; flex-wrap: wrap;
+        align-content: flex-end; justify-content: center; text-align: center; font-size: 58px; line-height: 1.1;
+        color: var(--cs-blanco); -webkit-text-stroke: 10px var(--cs-negro); paint-order: stroke fill; opacity: 0; }
+      .sw { display: inline-block; padding: 0 .12em; margin: 0 .04em; border-radius: 14px; opacity: .0; }
+
+      .tag { position: absolute; top: 760px; opacity: 0; }
+      .tag-izq { left: 130px; }
+      .tag-der { right: 200px; }
+      .tag span { display: inline-block; padding: 12px 26px 8px; background: var(--cs-blanco); color: var(--cs-negro);
+        border: 5px solid var(--cs-negro); border-radius: 22px; font-size: 48px; box-shadow: 8px 8px 0 var(--cs-negro); }
+
+      #logo { position: absolute; left: 50%; top: 1378px; width: 420px; margin-left: -210px; }
+      #logo img { width: 100%; display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
+
+      #final { position: absolute; left: 0; top: 700px; width: 1080px; height: 608px; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; text-align: center; color: var(--cs-blanco); opacity: 0; }
+      #final .f1 { font-size: 60px; -webkit-text-stroke: 10px var(--cs-negro); paint-order: stroke fill; }
+      #final .f2 { margin-top: 10px; font-size: 120px; padding: 6px 40px 0; background: var(--cs-blanco); color: var(--cs-negro);
+        border: 7px solid var(--cs-negro); border-radius: 30px; box-shadow: 10px 10px 0 var(--cs-negro); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="57" data-width="1080" data-height="1920"
+         data-layout-allow-overlap data-layout-allow-overflow>
+      <div class="banda" id="arriba"><img id="ft0" class="fondo" src="assets/img/fondo_48.jpg" alt="" /><img id="ft1" class="fondo" src="assets/img/fondo_72.jpg" alt="" /><img id="ft2" class="fondo" src="assets/img/fondo_84.jpg" alt="" /><img id="ft3" class="fondo" src="assets/img/fondo_96.jpg" alt="" /><div class="velo"></div></div>
+      <div class="banda" id="abajo"><img id="fb0" class="fondo" src="assets/img/fondo_62.jpg" alt="" /><img id="fb1" class="fondo" src="assets/img/fondo_76.jpg" alt="" /><img id="fb2" class="fondo" src="assets/img/fondo_90.jpg" alt="" /><img id="fb3" class="fondo" src="assets/img/fondo_100.jpg" alt="" /><div class="velo"></div></div>
+
+      <div id="marco"><div id="zoom">
+        <video id="v" class="clip" data-start="0" data-duration="57" data-track-index="0" src="assets/clip.mp4" muted playsinline></video>
+      </div><div id="oscuro"></div></div>
+      <audio id="mezcla" class="clip" data-start="0" data-duration="57" data-track-index="1" data-volume="1" src="assets/audio/mezcla.wav"></audio>
+      <div class="filo" id="filo-a"></div>
+      <div class="filo" id="filo-b"></div>
+      <div id="progreso"></div>
+
+      <div id="parte"><span>PARTE 2</span></div>
+      <div id="t0" class="titulo"><span class="tw">Así</span> <span class="tw">grabamos</span> <span class="tw">un</span> <span class="tw">comercial</span> <span class="tw">de</span> <span class="tw">25K</span> <span class="tw">vistas</span> <span class="tw">👀</span> </div><div id="t1" class="titulo"><span class="tw">¿5</span> <span class="tw">veces</span> <span class="tw">la</span> <span class="tw">MISMA</span> <span class="tw">toma?</span> <span class="tw">😳</span> </div><div id="t2" class="titulo"><span class="tw">Y</span> <span class="tw">luego</span> <span class="tw">sacamos</span> <span class="tw">ESTO…</span> <span class="tw">🤫</span> </div><div id="t3" class="titulo"><span class="tw">¿Para</span> <span class="tw">qué</span> <span class="tw">subimos?</span> <span class="tw">👆</span> </div>
+      <div class="tag tag-izq" id="e0"><span>🎬 Detrás de cámaras</span></div><div class="tag tag-izq" id="e1"><span>🤫 Pero antes…</span></div><div class="tag tag-izq" id="e2"><span>👆 ¿A dónde van?</span></div>
+      <div class="sub" id="s0"><span class="sw" id="s0w0">Bueno,</span> <span class="sw" id="s0w1">aquí</span> <span class="sw" id="s0w2">Juanito</span> <span class="sw" id="s0w3">acomodando</span> <span class="sw" id="s0w4">toma</span> </div><div class="sub" id="s1"><span class="sw" id="s1w0">Está</span> <span class="sw" id="s1w1">diciendo</span> <span class="sw" id="s1w2">Randy,</span> <span class="sw" id="s1w3">güey,</span> <span class="sw" id="s1w4">de</span> <span class="sw" id="s1w5">tomas</span> <span class="sw" id="s1w6">de</span> <span class="sw" id="s1w7">la</span> <span class="sw" id="s1w8">compu</span> </div><div class="sub" id="s2"><span class="sw" id="s2w0">De</span> <span class="sw" id="s2w1">hecho,</span> <span class="sw" id="s2w2">la</span> <span class="sw" id="s2w3">idea</span> <span class="sw" id="s2w4">es</span> <span class="sw" id="s2w5">que</span> <span class="sw" id="s2w6">entres</span> <span class="sw" id="s2w7">tú</span> </div><div class="sub" id="s3"><span class="sw" id="s3w0">como</span> <span class="sw" id="s3w1">que</span> <span class="sw" id="s3w2">así</span> <span class="sw" id="s3w3">primero,</span> <span class="sw" id="s3w4">güey</span> </div><div class="sub" id="s4"><span class="sw" id="s4w0">¿Te</span> <span class="sw" id="s4w1">pares</span> <span class="sw" id="s4w2">en</span> <span class="sw" id="s4w3">la</span> <span class="sw" id="s4w4">puerta,</span> <span class="sw" id="s4w5">güey?</span> </div><div class="sub" id="s5"><span class="sw" id="s5w0">Se</span> <span class="sw" id="s5w1">ve</span> <span class="sw" id="s5w2">fino,</span> <span class="sw" id="s5w3">güey,</span> <span class="sw" id="s5w4">se</span> <span class="sw" id="s5w5">ve</span> <span class="sw" id="s5w6">fino</span> </div><div class="sub" id="s6"><span class="sw" id="s6w0">Llegas,</span> <span class="sw" id="s6w1">güey,</span> <span class="sw" id="s6w2">te</span> <span class="sw" id="s6w3">paras</span> </div><div class="sub" id="s7"><span class="sw" id="s7w0">Vas</span> <span class="sw" id="s7w1">a</span> <span class="sw" id="s7w2">hacer</span> <span class="sw" id="s7w3">exactamente</span> <span class="sw" id="s7w4">eso</span> <span class="sw" id="s7w5">como</span> <span class="sw" id="s7w6">CINCO</span> <span class="sw" id="s7w7">veces</span> </div><div class="sub" id="s8"><span class="sw" id="s8w0">Ahí</span> <span class="sw" id="s8w1">está,</span> <span class="sw" id="s8w2">ahí</span> <span class="sw" id="s8w3">está</span> <span class="sw" id="s8w4">a</span> <span class="sw" id="s8w5">ver</span> <span class="sw" id="s8w6">quién</span> <span class="sw" id="s8w7">quiere</span> </div><div class="sub" id="s9"><span class="sw" id="s9w0">Yo</span> <span class="sw" id="s9w1">digo</span> <span class="sw" id="s9w2">que</span> <span class="sw" id="s9w3">las</span> <span class="sw" id="s9w4">tres</span> </div><div class="sub" id="s10"><span class="sw" id="s10w0">Ya</span> <span class="sw" id="s10w1">están</span> <span class="sw" id="s10w2">viendo</span> <span class="sw" id="s10w3">algo,</span> <span class="sw" id="s10w4">güey</span> </div><div class="sub" id="s11"><span class="sw" id="s11w0">luego</span> <span class="sw" id="s11w1">no</span> <span class="sw" id="s11w2">se</span> <span class="sw" id="s11w3">alcanza</span> <span class="sw" id="s11w4">a</span> <span class="sw" id="s11w5">ver</span> </div><div class="sub" id="s12"><span class="sw" id="s12w0">Amigos,</span> <span class="sw" id="s12w1">vean</span> <span class="sw" id="s12w2">este</span> <span class="sw" id="s12w3">pedo</span> </div><div class="sub" id="s13"><span class="sw" id="s13w0">Güey,</span> <span class="sw" id="s13w1">está</span> <span class="sw" id="s13w2">muy</span> <span class="sw" id="s13w3">chido</span> </div><div class="sub" id="s14"><span class="sw" id="s14w0">Así</span> <span class="sw" id="s14w1">nomás</span> </div><div class="sub" id="s15"><span class="sw" id="s15w0">Vamos</span> <span class="sw" id="s15w1">a</span> <span class="sw" id="s15w2">ir</span> <span class="sw" id="s15w3">arriba</span> </div><div class="sub" id="s16"><span class="sw" id="s16w0">¡Jalo,</span> <span class="sw" id="s16w1">jalo,</span> <span class="sw" id="s16w2">jalo!</span> </div>
+      <div id="logo"><img src="assets/img/logo.png" alt="Close System" /></div>
+      <div id="final"><div class="f1">Sigue en la</div><div class="f2">PARTE 3 👉</div></div>
+    </div>
+    <script>
+      const CFG = {"duracion": 57, "fuente": {"archivo": "Sakura vlog.mp4", "desde": 47, "hasta": 104}, "etiqueta_parte": "PARTE 2", "capitulos": [{"inicio": 0, "titulo": "Así grabamos un comercial de 25K vistas 👀", "fondo_arriba": "fondo_48.jpg", "fondo_abajo": "fondo_62.jpg"}, {"inicio": 22.2, "titulo": "¿5 veces la MISMA toma? 😳", "fondo_arriba": "fondo_72.jpg", "fondo_abajo": "fondo_76.jpg"}, {"inicio": 35.4, "titulo": "Y luego sacamos ESTO… 🤫", "fondo_arriba": "fondo_84.jpg", "fondo_abajo": "fondo_90.jpg"}, {"inicio": 47.0, "titulo": "¿Para qué subimos? 👆", "fondo_arriba": "fondo_96.jpg", "fondo_abajo": "fondo_100.jpg"}], "subtitulos": [{"palabras": [{"t": "Bueno,", "s": 3.74, "e": 4.08}, {"t": "aquí", "s": 4.1, "e": 4.26}, {"t": "Juanito", "s": 4.26, "e": 4.58}, {"t": "acomodando", "s": 4.58, "e": 4.98}, {"t": "toma", "s": 5.06, "e": 5.22}]}, {"palabras": [{"t": "Está", "s": 6.0, "e": 6.26}, {"t": "diciendo", "s": 6.26, "e": 6.68}, {"t": "Randy,", "s": 6.68, "e": 7.42}, {"t": "güey,", "s": 7.54, "e": 7.66}, {"t": "de", "s": 7.7, "e": 7.82}, {"t": "tomas", "s": 7.76, "e": 8.08}, {"t": "de", "s": 8.08, "e": 8.2}, {"t": "la", "s": 8.18, "e": 8.3}, {"t": "compu", "s": 8.3, "e": 8.6}]}, {"palabras": [{"t": "De", "s": 10.28, "e": 10.62}, {"t": "hecho,", "s": 10.62, "e": 10.74}, {"t": "la", "s": 10.88, "e": 11.1}, {"t": "idea", "s": 11.1, "e": 11.28}, {"t": "es", "s": 11.28, "e": 11.4}, {"t": "que", "s": 11.36, "e": 11.48}, {"t": "entres", "s": 11.44, "e": 11.62}, {"t": "tú", "s": 11.62, "e": 11.76}]}, {"palabras": [{"t": "como", "s": 11.76, "e": 11.92}, {"t": "que", "s": 11.92, "e": 12.08}, {"t": "así", "s": 12.08, "e": 12.28}, {"t": "primero,", "s": 12.28, "e": 12.64}, {"t": "güey", "s": 12.72, "e": 12.84}]}, {"palabras": [{"t": "¿Te", "s": 13.94, "e": 14.28}, {"t": "pares", "s": 14.28, "e": 14.54}, {"t": "en", "s": 14.54, "e": 14.68}, {"t": "la", "s": 14.68, "e": 14.8}, {"t": "puerta,", "s": 14.76, "e": 15.04}, {"t": "güey?", "s": 15.14, "e": 15.3}]}, {"palabras": [{"t": "Se", "s": 16.34, "e": 16.68}, {"t": "ve", "s": 16.68, "e": 16.8}, {"t": "fino,", "s": 16.74, "e": 16.96}, {"t": "güey,", "s": 17.12, "e": 17.24}, {"t": "se", "s": 17.26, "e": 17.38}, {"t": "ve", "s": 17.38, "e": 17.5}, {"t": "fino", "s": 17.46, "e": 17.68}]}, {"palabras": [{"t": "Llegas,", "s": 19.0, "e": 19.42}, {"t": "güey,", "s": 19.48, "e": 19.62}, {"t": "te", "s": 19.66, "e": 19.8}, {"t": "paras", "s": 19.8, "e": 20.06}]}, {"palabras": [{"t": "Vas", "s": 22.38, "e": 22.72}, {"t": "a", "s": 22.72, "e": 22.84}, {"t": "hacer", "s": 22.82, "e": 22.96}, {"t": "exactamente", "s": 22.96, "e": 23.46}, {"t": "eso", "s": 23.46, "e": 23.74}, {"t": "como", "s": 23.74, "e": 23.96}, {"t": "CINCO", "s": 23.96, "e": 24.26}, {"t": "veces", "s": 24.26, "e": 24.56}]}, {"palabras": [{"t": "Ahí", "s": 26.72, "e": 27.06}, {"t": "está,", "s": 27.06, "e": 27.18}, {"t": "ahí", "s": 27.3, "e": 27.5}, {"t": "está", "s": 27.5, "e": 27.62}, {"t": "a", "s": 27.6, "e": 27.72}, {"t": "ver", "s": 27.68, "e": 27.8}, {"t": "quién", "s": 27.7, "e": 27.86}, {"t": "quiere", "s": 27.86, "e": 28.1}]}, {"palabras": [{"t": "Yo", "s": 28.7, "e": 28.94}, {"t": "digo", "s": 28.94, "e": 29.06}, {"t": "que", "s": 29.04, "e": 29.16}, {"t": "las", "s": 29.16, "e": 29.32}, {"t": "tres", "s": 29.32, "e": 29.54}]}, {"palabras": [{"t": "Ya", "s": 29.8, "e": 29.94}, {"t": "están", "s": 29.94, "e": 30.26}, {"t": "viendo", "s": 30.26, "e": 30.8}, {"t": "algo,", "s": 30.8, "e": 31.0}, {"t": "güey", "s": 31.1, "e": 31.22}]}, {"palabras": [{"t": "luego", "s": 31.3, "e": 31.42}, {"t": "no", "s": 31.38, "e": 31.48}, {"t": "se", "s": 31.44, "e": 31.56}, {"t": "alcanza", "s": 31.54, "e": 31.86}, {"t": "a", "s": 31.86, "e": 31.98}, {"t": "ver", "s": 31.96, "e": 32.08}]}, {"palabras": [{"t": "Amigos,", "s": 35.62, "e": 35.96}, {"t": "vean", "s": 36.06, "e": 36.22}, {"t": "este", "s": 36.22, "e": 36.46}, {"t": "pedo", "s": 36.46, "e": 36.84}]}, {"palabras": [{"t": "Güey,", "s": 41.42, "e": 41.76}, {"t": "está", "s": 41.84, "e": 41.96}, {"t": "muy", "s": 41.94, "e": 42.16}, {"t": "chido", "s": 42.16, "e": 42.42}]}, {"palabras": [{"t": "Así", "s": 45.34, "e": 45.6}, {"t": "nomás", "s": 45.6, "e": 46.0}]}, {"palabras": [{"t": "Vamos", "s": 47.28, "e": 47.82}, {"t": "a", "s": 47.82, "e": 47.94}, {"t": "ir", "s": 47.94, "e": 48.06}, {"t": "arriba", "s": 48.02, "e": 48.36}]}, {"palabras": [{"t": "¡Jalo,", "s": 50.52, "e": 50.72}, {"t": "jalo,", "s": 50.82, "e": 50.94}, {"t": "jalo!", "s": 50.9, "e": 51.1}]}], "etiquetas": [{"texto": "🎬 Detrás de cámaras", "inicio": 0.8, "fin": 3.5, "lado": "izq"}, {"texto": "🤫 Pero antes…", "inicio": 32.8, "fin": 35.2, "lado": "izq"}, {"texto": "👆 ¿A dónde van?", "inicio": 51.4, "fin": 54.2, "lado": "izq"}], "zooms": [{"t": 23.96, "dur": 0.8, "escala": 1.12}, {"t": 36.46, "dur": 0.6, "escala": 1.1}, {"t": 42.16, "dur": 0.8, "escala": 1.1}], "final": {"inicio": 54.4, "linea1": "Sigue en la", "linea2": "PARTE 3 👉"}, "sonido": {"pitidos": [], "efectos": [{"tipo": "pop", "t": 0.15}, {"tipo": "pop", "t": 0.8}, {"tipo": "whoosh", "t": 21.95}, {"tipo": "pop", "t": 32.8}, {"tipo": "whoosh", "t": 35.15}, {"tipo": "whoosh", "t": 46.75}, {"tipo": "pop", "t": 51.4}, {"tipo": "whoosh", "t": 54.15}]}};
+      const DUR = CFG.duracion;
+      const tl = gsap.timeline({ paused: true });
+
+      // Progreso
+      tl.fromTo("#progreso", { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+
+      // Logo: entra rebotando y flota
+      tl.fromTo("#logo", { scale: 0.2, rotation: -14, opacity: 0 }, { scale: 1, rotation: -4, opacity: 1, duration: 0.55, ease: "back.out(2.2)" }, 0.15);
+      tl.to("#logo", { y: -10, rotation: 3, duration: (DUR - 1) / 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.7);
+
+      // Etiqueta PARTE
+      tl.fromTo("#parte span", { scale: 0, rotation: 8 }, { scale: 1, rotation: -3, duration: 0.45, ease: "back.out(2.5)" }, 0.1);
+
+      // Capítulos: fondos (cross-fade + paneo lento) y título gancho (palabras que saltan)
+      CFG.capitulos.forEach((c, i) => {
+        const ini = c.inicio, fin = (i + 1 < CFG.capitulos.length) ? CFG.capitulos[i + 1].inicio : DUR;
+        const fade = i === 0 ? 0.01 : 0.5;
+        ["#ft" + i, "#fb" + i].forEach((sel, k) => {
+          tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: fade, ease: "power1.inOut" }, ini);
+          tl.fromTo(sel, { scale: 1.0, xPercent: k ? 2 : -2 }, { scale: 1.12, xPercent: k ? -2 : 2, duration: fin - ini + 0.6, ease: "none" }, ini);
+          if (i + 1 < CFG.capitulos.length) tl.to(sel, { opacity: 0, duration: 0.5 }, fin + 0.5);
+        });
+        const palabras = "#t" + i + " .tw";
+        tl.fromTo(palabras, { opacity: 0, scale: 0.3, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(2.4)", stagger: 0.09 }, ini + (i === 0 ? 0.25 : 0.15));
+        if (i + 1 < CFG.capitulos.length) {
+          tl.to(palabras, { opacity: 0, y: -30, scale: 0.8, duration: 0.2, ease: "power2.in", stagger: 0.03 }, fin - 0.25);
+        } else {
+          tl.to("#t" + i, { scale: 1.04, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, ini + 1.2);
+        }
+      });
+
+      // Subtítulos: grupo aparece, palabra activa en blanco con texto negro
+      CFG.subtitulos.forEach((g, gi) => {
+        const ini = g.palabras[0].s - 0.08;
+        const sigG = CFG.subtitulos[gi + 1];
+        const fin = Math.min(g.palabras[g.palabras.length - 1].e + 0.35, sigG ? sigG.palabras[0].s - 0.1 : DUR);
+        const grp = "#s" + gi;
+        tl.set(grp, { opacity: 1, visibility: "visible" }, ini);
+        tl.fromTo(grp, { y: 24, scale: 0.92 }, { y: 0, scale: 1, duration: 0.18, ease: "back.out(2)" }, ini);
+        g.palabras.forEach((w, wi) => {
+          const sel = grp + "w" + wi;
+          tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.14, ease: "back.out(3)" }, Math.max(ini, w.s - 0.06));
+          tl.set(sel, { backgroundColor: "#ffffff", color: "#0b0b0b", webkitTextStroke: "0px #0b0b0b" }, w.s);
+          const sig = wi + 1 < g.palabras.length ? g.palabras[wi + 1].s : fin - 0.12;
+          tl.set(sel, { backgroundColor: "rgba(0,0,0,0)", color: "#ffffff", webkitTextStroke: "10px #0b0b0b" }, Math.max(w.e, sig));
+        });
+        tl.to(grp, { opacity: 0, duration: 0.12, ease: "power2.in" }, fin - 0.12);
+        tl.set(grp, { opacity: 0, visibility: "hidden" }, fin);
+      });
+
+      // Etiquetas sobre el video
+      (CFG.etiquetas || []).forEach((e, ei) => {
+        const sel = "#e" + ei, dx = e.lado === "der" ? 120 : -120;
+        tl.fromTo(sel, { opacity: 0, x: dx, rotation: e.lado === "der" ? 8 : -8 }, { opacity: 1, x: 0, rotation: e.lado === "der" ? 3 : -3, duration: 0.4, ease: "back.out(2)" }, e.inicio);
+        tl.to(sel, { opacity: 0, x: -dx / 2, duration: 0.25, ease: "power2.in" }, e.fin - 0.25);
+        tl.set(sel, { opacity: 0 }, e.fin);
+      });
+
+      // Zoom (punch-in) en momentos clave
+      (CFG.zooms || []).forEach((z) => {
+        tl.to("#zoom", { scale: z.escala, duration: 0.18, ease: "power3.out" }, z.t);
+        tl.to("#zoom", { scale: 1, duration: 0.5, ease: "power2.inOut" }, z.t + z.dur);
+      });
+
+      // Cierre: invitación a la siguiente parte
+      const F = CFG.final.inicio;
+      tl.to("#oscuro", { opacity: 0.62, duration: 0.35 }, F);
+      tl.fromTo("#final", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, F + 0.1);
+      tl.to("#final .f2", { x: 14, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3 }, F + 0.7);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

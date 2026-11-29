@@ -7,9 +7,10 @@ Repositorio de **Close System**, productora audiovisual. Es una empresa distinta
 ```
 marca/
   logos/                  logo oficial (PNG transparente, original y versión de 1200 px)
+.claude/skills/
+  vlog-tiktok/            skill: vlog horizontal → partes verticales para TikTok (formato aprobado + scripts)
 videos/
   sakura-vlog/            vlog en Sakura Prints, cortado en partes para TikTok
-    herramientas/         scripts que generan cada parte (composición + mezcla de audio)
     parte-N/              proyecto HyperFrames de cada parte (config.json → index.html)
 ```
 

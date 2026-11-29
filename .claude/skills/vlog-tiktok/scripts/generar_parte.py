@@ -99,7 +99,7 @@ doc = f"""<!doctype html>
         -webkit-text-stroke: 12px var(--cs-negro); paint-order: stroke fill; text-shadow: 0 8px 0 var(--cs-negro); }}
       .tw {{ display: inline-block; opacity: 0; margin: 0 .14em; }}
 
-      .sub {{ position: absolute; left: 120px; width: 655px; top: 1120px; height: 120px; display: flex; flex-wrap: wrap;
+      .sub {{ position: absolute; left: 120px; width: 655px; top: 1060px; height: 180px; display: flex; flex-wrap: wrap;
         align-content: flex-end; justify-content: center; text-align: center; font-size: 58px; line-height: 1.1;
         color: var(--cs-blanco); -webkit-text-stroke: 10px var(--cs-negro); paint-order: stroke fill; opacity: 0; }}
       .sw {{ display: inline-block; padding: 0 .12em; margin: 0 .04em; border-radius: 14px; opacity: .0; }}
