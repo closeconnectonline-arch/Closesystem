@@ -7,7 +7,7 @@ El formato y el flujo de trabajo están en la skill `.claude/skills/vlog-tiktok/
 ## Partes
 | Parte | Tramo original | Gancho | Estado |
 |---|---|---|---|
-| 1 | 0:00–0:46 | Fuimos a crear la merch de Close System 🔥 | Entregada (con censura; pendiente versión sin censura) |
+| 1 | 0:00–0:46 | Fuimos a crear la merch de Close System 🔥 | Entregada (con censura en "cabrón") |
 | 2 | 0:47–1:44 | Así grabamos un comercial de 25K vistas 👀 | Entregada |
 | 3 | 1:44–2:44 | — | Pendiente |
 | 4 | 2:44–3:44 | — | Pendiente |

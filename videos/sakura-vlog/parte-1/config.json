@@ -64,7 +64,7 @@
      "e": 6.36
     },
     {
-     "t": "cabrón",
+     "t": "cabr*n",
      "s": 6.45,
      "e": 6.85
     }
@@ -291,7 +291,12 @@
   "linea2": "PARTE 2 👉"
  },
  "sonido": {
-  "pitidos": [],
+  "pitidos": [
+   [
+    6.45,
+    6.85
+   ]
+  ],
   "efectos": [
    {
     "tipo": "pop",
